@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Debunk · by CyberDebunk</title>
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sb">
+    <div class="brand">
+      <img src="/static/logo.svg" width="30" height="30" alt="">
+      <div><div class="word">Debunk</div><div class="ce">by CyberDebunk · free</div></div>
+    </div>
+    <nav>
+      <a href="#/" data-nav="overview"><span class="ic">◎</span>Overview</a>
+      <a href="#/projects" data-nav="projects"><span class="ic">▤</span>Projects</a>
+      <a href="#/vulns" data-nav="vulns"><span class="ic">⌕</span>Vulnerability DB</a>
+      <a href="#/sync" data-nav="sync"><span class="ic">⟳</span>Feeds &amp; Sync</a>
+      <a href="#/settings" data-nav="settings"><span class="ic">⚿</span>AI Provider (BYOK)</a>
+    </nav>
+    <div class="sb-foot">
+      <div id="llm-pill" class="pill muted">AI: not configured</div>
+      <div class="muted small">Runs locally · your keys · your code</div>
+    </div>
+  </aside>
+  <main id="view"><div class="loading">Loading…</div></main>
+</div>
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-card"><button class="x" data-close>×</button><div id="modal-body"></div></div>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

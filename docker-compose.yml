@@ -1,0 +1,16 @@
+services:
+  debunk:
+    build: .
+    image: cyberdebunk/debunk:latest
+    ports:
+      - "127.0.0.1:7878:7878"   # local machine only
+    volumes:
+      - debunk-data:/data            # database, saved settings, backups
+      - ./:/workspace                # projects you want to scan & fix → add them as /workspace/...
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped
+
+volumes:
+  debunk-data:
