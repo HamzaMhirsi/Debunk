@@ -1,0 +1,6 @@
+# demo app with known-vulnerable pins
+django==3.2.0
+PyYAML==5.3
+requests>=2.20.0
+jinja2==2.10
+pillow  # unpinned
