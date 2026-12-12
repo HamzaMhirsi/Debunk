@@ -44,7 +44,7 @@ Then in the dashboard: **Projects → Add project →** `/path/to/your/repo` (`/
 ### Try it on the bundled vulnerable app
 
 ```bash
-git clone https://github.com/cyberdebunk/debunk && cd debunk
+git clone https://github.com/HamzaMhirsi/Debunk && cd Debunk
 debunk sync --source osv kev epss
 debunk scan examples/vulnerable-app
 debunk fix examples/vulnerable-app --vuln CVE-2020-14343 --show-payload   # see exactly what the AI would get

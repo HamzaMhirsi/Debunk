@@ -33,7 +33,7 @@ dev = ["pytest>=8.0", "ruff>=0.5", "anthropic>=1.0"]
 debunk = "debunk.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/cyberdebunk/debunk"
+Homepage = "https://github.com/HamzaMhirsi/Debunk"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/debunk"]

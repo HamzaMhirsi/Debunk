@@ -1,7 +1,7 @@
 services:
   debunk:
     build: .
-    image: cyberdebunk/debunk:latest
+    image: debunk:local
     ports:
       - "127.0.0.1:7878:7878"   # local machine only
     volumes:
