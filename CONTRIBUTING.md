@@ -25,5 +25,20 @@ Tests run against a throwaway `DEBUNK_HOME` and never touch the network.
 - No telemetry, analytics or phoning home.
 - Keep the dashboard dependency-free (no build step). Escape everything with `esc()`.
 - Add a test for every bug fix.
+- Never commit API keys, tokens or `.env` files. Put your own keys in the dashboard settings or in environment variables. Tests must use obviously fake values.
+
+## Pull requests
+
+1. Fork, then branch from `main`.
+2. Keep each PR focused on one change, and add an entry under **Unreleased** in `CHANGELOG.md` if users will notice it.
+3. CI runs lint, tests on Python 3.11–3.13, a Docker build and a self-scan. All must pass before review.
+
+## Releasing (maintainers)
+
+1. Bump `__version__` in `src/debunk/__init__.py` (the only place the version lives).
+2. Rename **Unreleased** in `CHANGELOG.md` to `## X.Y.Z — YYYY-MM-DD` and start a new empty **Unreleased** section.
+3. Commit, then `git tag vX.Y.Z && git push origin main vX.Y.Z`.
+
+The `release` workflow checks the tag matches the version, runs the tests, publishes a GitHub release with that changelog section and the built packages, and pushes `ghcr.io/hamzamhirsi/debunk:X.Y.Z` and `:latest`. PyPI upload runs too once the `PYPI_PUBLISH` repository variable is set to `true`.
 
 By contributing you agree that your contributions are licensed under the Apache-2.0 license.

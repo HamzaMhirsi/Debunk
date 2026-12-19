@@ -1,0 +1,50 @@
+name: Bug report
+description: Something in Debunk doesn't work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! **Security problems go through private reporting instead** (Security tab → Report a vulnerability).
+        Please don't paste API keys, tokens or private code here.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. debunk sync
+        2. debunk scan ./my-project
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: manifest
+    attributes:
+      label: Relevant manifest or lockfile snippet (if a scan/fix problem)
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Debunk version
+      description: Output of `debunk --version`
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How do you run it?
+      options: [pip / pipx / uv, Docker, From source]
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: OS and Python version
+      placeholder: macOS 15, Python 3.12

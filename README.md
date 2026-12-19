@@ -27,19 +27,30 @@ No account. No telemetry. No code leaves your machine except the snippets you ap
 
 ## Quick start
 
-```bash
-pip install "cyberdebunk[anthropic]"      # or: pipx install / uv tool install
-debunk sync                               # ~1 min: OSV for 8 ecosystems + KEV + EPSS
-debunk serve --open                       # dashboard on http://localhost:7878
-```
-
-Or with Docker:
+Python 3.11 or newer:
 
 ```bash
-docker compose up -d     # dashboard on http://localhost:7878, mounts ./ as /workspace
+pipx install "cyberdebunk[anthropic] @ git+https://github.com/HamzaMhirsi/Debunk@v0.1.0"
+debunk sync                # ~1 min: OSV for 8 ecosystems + KEV + EPSS
+debunk serve --open        # dashboard on http://localhost:7878
 ```
 
-Then in the dashboard: **Projects → Add project →** `/path/to/your/repo` (`/workspace/...` in Docker).
+`pip install` or `uv tool install` work the same way. Once the package is on PyPI this becomes `pipx install "cyberdebunk[anthropic]"`.
+
+Or with Docker, no Python needed:
+
+```bash
+docker run -d --name debunk -p 127.0.0.1:7878:7878 \
+  -v debunk-data:/data -v "$PWD":/workspace ghcr.io/hamzamhirsi/debunk:latest
+```
+
+`docker compose up -d` from a clone does the same and builds the image locally.
+
+Then in the dashboard:
+
+1. **Feeds & Sync → Sync now** (the Docker image starts with an empty database).
+2. **Projects → Add project →** `/path/to/your/repo` (`/workspace/...` in Docker).
+3. **AI Provider (BYOK) →** pick a provider, paste your API key, **Save**, then **Test connection**. Scanning and version-bump fixes work without a key; the key is only needed for AI code patches.
 
 ### Try it on the bundled vulnerable app
 
@@ -143,9 +154,14 @@ Debunk is the full single-user scanner and fixer, and it is free forever. [Cyber
 
 ## Contributing
 
+Contributions are very welcome, from a new lockfile parser to a fix for a typo. Get a working dev setup in a minute:
+
 ```bash
-uv venv && uv pip install -e ".[dev]"
-pytest && ruff check src tests
+git clone https://github.com/HamzaMhirsi/Debunk && cd Debunk
+uv venv && uv pip install -e ".[dev]"      # or: python -m venv .venv && pip install -e ".[dev]"
+pytest && ruff check src tests             # offline, ~1 s
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under [Apache-2.0](LICENSE).
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for where things live and good first issues, and the [code of conduct](CODE_OF_CONDUCT.md). Release history is in [CHANGELOG.md](CHANGELOG.md).
+
+Licensed under [Apache-2.0](LICENSE).

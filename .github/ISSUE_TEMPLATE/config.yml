@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/HamzaMhirsi/Debunk/security/advisories/new
+    about: Please report security problems privately, not as a public issue.
+  - name: Wrong or missing advisory data
+    url: https://github.com/google/osv.dev/issues
+    about: Advisory content comes from OSV.dev, GitHub Advisories and NVD. Report data errors upstream.
