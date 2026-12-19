@@ -69,8 +69,8 @@ Select the provider with `DEBUNK_LLM_PROVIDER` and the model with `DEBUNK_LLM_MO
 
 ```
 debunk sync  [--source osv kev epss nvd] [--full] [--nvd-since 2025-01-01]
-debunk scan  PATH [--json] [--fail-on high]          # exit 1 at/above severity → use in CI
-debunk sbom  PATH [-o bom.cdx.json]                  # CycloneDX 1.5 + vulnerabilities
+debunk scan  PATH [--json] [--fail-on high] [--exclude GLOB]   # exit 1 at/above severity → use in CI
+debunk sbom  PATH [-o bom.cdx.json] [--exclude GLOB]           # CycloneDX 1.5 + vulnerabilities
 debunk fix   PATH (--finding ID | --vuln GHSA/CVE) [--no-ai] [--show-payload] [--apply]
 debunk serve [--host 127.0.0.1] [--port 7878] [--open]
 ```
@@ -79,9 +79,11 @@ debunk serve [--host 127.0.0.1] [--port 7878] [--open]
 
 ```yaml
 - run: pip install cyberdebunk && debunk sync --source osv kev epss
-- run: debunk scan . --fail-on high
+- run: debunk scan . --fail-on high --exclude examples --exclude '**/fixtures'
 - run: debunk sbom . -o sbom.cdx.json
 ```
+
+`--exclude` takes a glob relative to the scanned folder and can be repeated. Use it to skip demo apps, test fixtures or vendored code that never ships.
 
 ## Supported ecosystems
 

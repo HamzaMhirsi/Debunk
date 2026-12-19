@@ -39,4 +39,6 @@ jobs:
           python-version: "3.12"
       - run: pip install -e .
       - run: DEBUNK_ECOSYSTEMS=PyPI debunk sync --source osv kev epss
-      - run: debunk scan . --fail-on critical
+      - run: debunk scan . --exclude examples --fail-on critical
+      # the bundled demo app is vulnerable on purpose: scan it without failing the build
+      - run: debunk scan examples/vulnerable-app

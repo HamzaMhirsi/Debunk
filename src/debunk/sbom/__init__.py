@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import fnmatch
 import json
 import os
 import urllib.parse
@@ -36,16 +37,32 @@ def purl(c: Component) -> str:
     return core + (f"@{urllib.parse.quote(c.version, safe='')}" if c.version else "")
 
 
-def iter_manifests(root: Path) -> Iterable[Path]:
+def _excluded(rel: str, patterns: Iterable[str]) -> bool:
+    """True if a root-relative POSIX path matches an --exclude glob (``examples``, ``tests/*``, ``**/fixtures``)."""
+    for pat in patterns:
+        pat = pat.strip().strip("/")
+        if pat and (fnmatch.fnmatch(rel, pat) or fnmatch.fnmatch(rel, pat.removeprefix("**/"))
+                    or (pat.startswith("**/") and fnmatch.fnmatch(rel, "*/" + pat[3:]))):
+            return True
+    return False
+
+
+def iter_manifests(root: Path, exclude: Iterable[str] = ()) -> Iterable[Path]:
+    exclude = list(exclude)
     for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS and not d.startswith(".")]
+        here = Path(dirpath).relative_to(root).as_posix()
+        prefix = "" if here == "." else here + "/"
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS and not d.startswith(".")
+                       and not _excluded(prefix + d, exclude)]
         for fn in filenames:
-            if parser_for(fn):
+            if parser_for(fn) and not _excluded(prefix + fn, exclude):
                 yield Path(dirpath) / fn
 
 
-def scan_tree(root: str | Path) -> list[Component]:
+def scan_tree(root: str | Path, exclude: Iterable[str] = ()) -> list[Component]:
     """Parse every manifest/lockfile under *root* and dedupe.
+
+    *exclude* holds root-relative glob patterns for folders or files to skip.
 
     Rules: a lockfile version beats a manifest range for the same package in
     the same directory; a versioned entry beats an unversioned one; direct
@@ -54,7 +71,7 @@ def scan_tree(root: str | Path) -> list[Component]:
     root = Path(root).resolve()
     by_key: dict[tuple, Component] = {}
     declared: set[tuple] = set()
-    for path in iter_manifests(root):
+    for path in iter_manifests(root, exclude):
         try:
             if path.stat().st_size > MAX_FILE_BYTES:
                 continue

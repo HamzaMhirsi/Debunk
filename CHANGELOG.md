@@ -8,4 +8,4 @@
 - Risk priority that combines CVSS, EPSS and KEV.
 - Fix engine with a deterministic manifest bump to the version that clears every open advisory on the package, an AI code review and patch from your own LLM key, and in-code mitigation when no fixed release exists.
 - BYOK providers: Anthropic, OpenAI, OpenRouter, Ollama, and any OpenAI-compatible endpoint.
-- Local dashboard plus the `debunk` CLI (`sync`, `scan`, `sbom`, `fix`, `serve`), CI-friendly `--fail-on`.
+- Local dashboard plus the `debunk` CLI (`sync`, `scan`, `sbom`, `fix`, `serve`), CI-friendly `--fail-on` and `--exclude`.
