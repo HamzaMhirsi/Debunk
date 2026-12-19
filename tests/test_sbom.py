@@ -97,3 +97,16 @@ def test_cyclonedx_export_and_import():
     assert bom["specVersion"] == "1.5"
     assert bom["vulnerabilities"][0]["affects"] == [{"ref": "pkg:npm/lodash@4.17.15"}]
     assert names(from_sbom_file(bom)) == {("npm", "lodash", "4.17.15")}
+
+
+def test_scan_tree_exclude(tmp_path):
+    for d in ("examples/app", "src", "tests/fixtures"):
+        (tmp_path / d).mkdir(parents=True)
+    (tmp_path / "requirements.txt").write_text("flask==3.0.0\n")
+    (tmp_path / "examples/app/requirements.txt").write_text("django==3.2.0\n")
+    (tmp_path / "tests/fixtures/requirements.txt").write_text("pyyaml==5.3\n")
+    names = lambda ex: sorted(c.name for c in scan_tree(tmp_path, exclude=ex))  # noqa: E731
+    assert names([]) == ["django", "flask", "pyyaml"]
+    assert names(["examples"]) == ["flask", "pyyaml"]
+    assert names(["examples/", "**/fixtures"]) == ["flask"]
+    assert names(["*/requirements.txt"]) == ["flask"]

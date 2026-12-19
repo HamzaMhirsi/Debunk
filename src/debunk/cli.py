@@ -39,7 +39,9 @@ def cmd_scan(a) -> int:
     if db.one("SELECT COUNT(*) n FROM vulns")["n"] == 0:
         print("The vulnerability database is empty — run `debunk sync` first.", file=sys.stderr)
         return 2
-    summary = scan.scan_project(p["id"])
+    from .sbom import scan_tree
+
+    summary = scan.scan_project(p["id"], components=scan_tree(p["path"], a.exclude))
     findings = db.rows("SELECT * FROM findings WHERE project_id=? AND status='open' ORDER BY priority DESC",
                        (p["id"],))
     if a.json:
@@ -68,7 +70,7 @@ def cmd_sbom(a) -> int:
     from .sbom import scan_tree, to_cyclonedx
 
     p = scan.ensure_project(a.path)
-    scan.scan_project(p["id"], components=scan_tree(p["path"]))
+    scan.scan_project(p["id"], components=scan_tree(p["path"], a.exclude))
     bom = to_cyclonedx(p["name"], db.rows("SELECT * FROM components WHERE project_id=?", (p["id"],)),
                        db.rows("SELECT * FROM findings WHERE project_id=?", (p["id"],)), __version__)
     text = json.dumps(bom, indent=2)
@@ -137,11 +139,15 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--name")
     s.add_argument("--json", action="store_true")
     s.add_argument("--fail-on", choices=["low", "medium", "high", "critical"], help="exit 1 at/above severity (CI)")
+    s.add_argument("--exclude", action="append", default=[], metavar="GLOB",
+                   help="skip folders/files matching this root-relative glob (repeatable), e.g. examples or tests/*")
     s.set_defaults(func=cmd_scan)
 
     s = sub.add_parser("sbom", help="write a CycloneDX 1.5 SBOM (with vulnerabilities) for a folder")
     s.add_argument("path")
     s.add_argument("-o", "--output")
+    s.add_argument("--exclude", action="append", default=[], metavar="GLOB",
+                   help="skip folders/files matching this root-relative glob (repeatable), e.g. examples or tests/*")
     s.set_defaults(func=cmd_sbom)
 
     s = sub.add_parser("fix", help="propose (and optionally apply) a fix for one finding")
