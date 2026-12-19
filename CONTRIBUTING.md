@@ -39,6 +39,6 @@ Tests run against a throwaway `DEBUNK_HOME` and never touch the network.
 2. Rename **Unreleased** in `CHANGELOG.md` to `## X.Y.Z — YYYY-MM-DD` and start a new empty **Unreleased** section.
 3. Commit, then `git tag vX.Y.Z && git push origin main vX.Y.Z`.
 
-The `release` workflow checks the tag matches the version, runs the tests, publishes a GitHub release with that changelog section and the built packages, and pushes `ghcr.io/hamzamhirsi/debunk:X.Y.Z` and `:latest`. PyPI upload runs too once the `PYPI_PUBLISH` repository variable is set to `true`.
+The `release` workflow checks the tag matches the version, runs the tests, and publishes a GitHub release with that changelog section and the built packages. The `docker` workflow pushes `ghcr.io/hamzamhirsi/debunk:X.Y.Z` and `:latest` for amd64 and arm64. PyPI upload runs too once the `PYPI_PUBLISH` repository variable is set to `true`.
 
 By contributing you agree that your contributions are licensed under the Apache-2.0 license.
