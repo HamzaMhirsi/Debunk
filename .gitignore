@@ -12,3 +12,22 @@ build/
 *.db-wal
 *.db-shm
 .DS_Store
+
+# secrets and local state: never commit
+.env.*
+!.env.example
+credentials.json
+*.pem
+*.key
+.debunk/
+*.cdx.json
+sbom*.json
+
+# editor and AI-assistant local config
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+.cursor/
+.aider*
+.idea/
+.vscode/

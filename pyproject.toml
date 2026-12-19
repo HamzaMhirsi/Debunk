@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "cyberdebunk"
-version = "0.1.0"
+dynamic = ["version"]
 description = "Self-hosted CVE database, SBOM scanner and bring-your-own-key AI code fixer."
 readme = "README.md"
 license = "Apache-2.0"
@@ -34,6 +34,12 @@ debunk = "debunk.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/HamzaMhirsi/Debunk"
+Issues = "https://github.com/HamzaMhirsi/Debunk/issues"
+Changelog = "https://github.com/HamzaMhirsi/Debunk/blob/main/CHANGELOG.md"
+Security = "https://github.com/HamzaMhirsi/Debunk/security/policy"
+
+[tool.hatch.version]
+path = "src/debunk/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/debunk"]
